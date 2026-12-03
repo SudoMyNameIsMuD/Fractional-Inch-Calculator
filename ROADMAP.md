@@ -4,12 +4,10 @@ This roadmap is directional; priorities may change as the app is used.
 
 ## 1. Improve calculation correctness
 
-- Keep measurements as exact rational values throughout calculations instead
-  of converting to floating point.
-- Define and test how results are rounded to the selected fractional-inch
-  precision.
-- Cover negative results, carry/borrow across inches and feet, and division by
-  zero.
+- Measurements use exact rational values, rounded for display to the nearest
+  1/256 inch with ties to even.
+- Continue expanding edge-case tests for signed inputs, carry across inches and
+  feet, and division by zero.
 
 ## 2. Improve input and error feedback
 

@@ -1,5 +1,6 @@
 import runpy
 import unittest
+from fractions import Fraction
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -87,6 +88,36 @@ class CalculatorTests(unittest.TestCase):
         for value, expected in cases:
             with self.subTest(value=value):
                 self.assertEqual(self.calculator._format_measurement(value), expected)
+
+    def test_exact_parsing_preserves_decimal_precision_and_signed_fields(self):
+        self.set_inputs(("-1", "2", "-0.1"), ("", "", ""))
+        self.assertEqual(
+            self.calculator._get_value(
+                self.calculator.feet_entry,
+                self.calculator.inches_entry,
+                self.calculator.fraction_entry,
+            ),
+            Fraction(-101, 10),
+        )
+
+    def test_format_rounds_ties_to_even_and_carries(self):
+        cases = [
+            (Fraction(1, 512), "0' 0 0\""),
+            (Fraction(3, 512), "0' 0 1/128\""),
+            (Fraction(-1, 512), "0' 0 0\""),
+            (Fraction(-3, 512), "-0' 0 1/128\""),
+            (Fraction(511, 512), "0' 1 0\""),
+            (Fraction(6143, 512), "1' 0 0\""),
+            (Fraction(-59, 4), "-1' 2 3/4\""),
+        ]
+        for value, expected in cases:
+            with self.subTest(value=value):
+                self.assertEqual(self.calculator._format_measurement(value), expected)
+
+    def test_exact_arithmetic_preserves_halfway_rounding(self):
+        self.set_inputs(("", "", "1/512"), ("", "", "1/100000000000000000000"))
+        self.calculator.calculate("add")
+        self.calculator.result_value.config.assert_called_once_with(text="0' 0 1/256\"")
 
     def test_arithmetic_and_log(self):
         cases = [

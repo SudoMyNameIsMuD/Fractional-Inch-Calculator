@@ -346,7 +346,7 @@ class Calculator:
             inches = int(inches_entry.get() or 0)
             fraction_str = fraction_entry.get() or "0/1"
             fraction = Fraction(fraction_str)
-            return (feet * 12) + inches + float(fraction)  # Convert Fraction to float for calculations
+            return (feet * 12) + inches + fraction
         except ValueError:
             self.show_result("Invalid input. Please enter valid numbers and fractions.")
             return None
@@ -356,27 +356,13 @@ class Calculator:
 
     def _format_measurement(self, total_inches, is_input=False):
         """Helper function to format the result back into feet, inches, and fraction."""
-        feet = int(total_inches // 12)
-        remaining_inches = total_inches % 12
-        inches = int(remaining_inches // 1)  # Get the whole number of inches
-        fractional_inches = remaining_inches - inches
-
-        # Find the closest common fraction (down to 1/256)
-        best_denominator = 1
-        min_diff = 1.0
-        for denominator in self.FRACTION_DENOMINATORS:
-            numerator = round(fractional_inches * denominator)
-            diff = abs(fractional_inches - Fraction(numerator, denominator))
-            if diff < min_diff:
-                min_diff = diff
-                best_denominator = denominator
-        numerator = round(fractional_inches * best_denominator)
-        closest_fraction = Fraction(numerator, best_denominator)
-
-        if is_input:
-            return f"{feet}\' {inches} {closest_fraction}\""
-        else:
-            return f"{feet}\' {inches} {closest_fraction}\""
+        denominator = self.FRACTION_DENOMINATORS[-1]
+        ticks = round(abs(total_inches) * denominator)
+        feet, remaining = divmod(ticks, 12 * denominator)
+        inches, numerator = divmod(remaining, denominator)
+        fraction = Fraction(numerator, denominator)
+        sign = "-" if total_inches < 0 and ticks else ""
+        return f"{sign}{feet}' {inches} {fraction}\""
 
     def calculate(self, operation):
         if operation in self.operation_buttons:

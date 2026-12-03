@@ -1,7 +1,7 @@
 # Fractional Inch Calculator
 
 A small desktop calculator for measurements in feet, inches, and fractional
-inches. The current desktop app is written in Python with Tkinter.
+inches. The current desktop app is version v8.4, written in Python with Tkinter.
 
 > **Project status:** The Python calculator is usable locally and is still in
 > development. It is not currently packaged as an installer or standalone Mac
@@ -23,6 +23,8 @@ inches. The current desktop app is written in Python with Tkinter.
 - See a clear prompt before calculating, with successful answers emphasized.
 - Follow the blue accent through the heading, active operation, result, and newest history entry.
 - Edit at the cursor with the keypad, replace selected text, and use Backspace.
+- Calculate with exact fractions and round displayed measurements to the
+  nearest 1/256 inch, with exact halfway values rounded to even.
 
 ## Requirements
 
@@ -60,6 +62,9 @@ Enter each measurement in three fields:
 
 Use whole numbers for feet and inches, and a fraction such as `1/2` or `23/64`
 for the fractional-inch field. Leave a field blank when its value is zero.
+Each signed field contributes independently: `-1` foot and `2` inches
+represent -10 inches. Negative results use one leading sign; values that round
+to zero do not show a negative sign.
 
 Invalid fields are marked when leaving them or calculating, with a message
 identifying the measurement and field. Editing an input clears the previous
@@ -118,13 +123,9 @@ settings files rather than changing your saved inputs.
 
 ## Known limitations
 
-- Calculation values are converted to floating-point numbers internally, so
-  some results may be rounded when formatted.
 - Settings are stored relative to the directory from which the app is run.
 - Multiplication and division treat both inputs as total-inch numeric values
   and display the result as a length, rather than area or a unitless ratio.
-- Negative-result formatting and rounding at whole-inch boundaries need more
-  work; the current tests do not cover every arithmetic edge case.
 - There is no packaged app yet.
 
 ## License

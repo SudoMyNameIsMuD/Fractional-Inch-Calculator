@@ -59,11 +59,11 @@ run them on a headless machine without a display server.
 4. Run the tests and `git diff --check`.
 5. For interface changes, also launch the app and check input focus, keypad
    behavior, results, history, resizing, and closing/reopening.
-6. Update the README and the Unreleased changelog entry when behavior changes.
+6. Update the README and changelog when behavior changes.
 
-The current tests preserve existing behavior; they do not prove all arithmetic
-edge cases are correct. Negative-result formatting, rounding across whole-inch
-boundaries, and exact rational arithmetic still need additional work.
+Calculations use exact rational values. Results are rounded to the nearest
+1/256 inch with exact halfway values rounded to even, then normalized across
+inch and foot boundaries. Signed fields contribute independently.
 
 Multiplication and division currently operate on total-inch numeric values and
 display their outputs as lengths. Discuss units and any intentional behavior

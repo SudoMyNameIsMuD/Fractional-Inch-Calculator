@@ -3,8 +3,10 @@
 Notable project changes are recorded here. Entries describe repository changes;
 they do not imply that a packaged application release has been published.
 
-## [Unreleased]
+## [v8.4]
 
+- Kept calculation values exact and corrected negative-result formatting and
+  rounding across inch and foot boundaries, using ties-to-even at 1/256 inch.
 - Added a restrained blue accent to the heading and result markers, active
   operation, and newest history entry while retaining native controls.
 - Marked the active operation with `(Enter)` and a bold label
